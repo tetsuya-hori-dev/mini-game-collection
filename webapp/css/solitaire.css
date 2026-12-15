@@ -1,0 +1,428 @@
+@charset "UTF-8";
+
+/* ==========================================
+   1. 全体共通のベース設定（カジノ風世界観）
+   ========================================== */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #1b4d3e; /* カジノ風のディープグリーン */
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; /* 縦に伸びた時に上部が画面外に消えるのを防ぐ */
+    padding-top: 110px;          /* ヘッダーと被らないように余白を確保 */
+    padding-bottom: 60px;        /* 最下部との余白 */
+    position: relative;
+    box-sizing: border-box;
+}
+
+/* 金色グラデーションの共通ロゴ */
+.logo-casino {
+    font-family: 'Cinzel', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-align: center;
+    background: linear-gradient(45deg, #B38728 23%, #FBF5B7 38%, #DAA520 56%, #AA771C 86%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.5));
+}
+
+/* ==========================================
+   2. メニュー画面（solitaire_menu.jsp）用スタイル
+   ========================================== */
+.menu-container {
+    background: rgba(0, 0, 0, 0.25);
+    padding: 45px 50px;
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    width: 90%;
+    max-width: 600px;
+    box-sizing: border-box;
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.menu-container h1 {
+    font-size: 28px;
+    color: white;
+    margin-top: 0;
+    margin-bottom: 30px;
+}
+
+.menu-container h2 {
+    font-size: 18px;
+    color: #b2f2bb;
+    margin-top: 0;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* 各セクションごとの区切り余白 */
+.best-time-section, .ranking-section {
+    margin-bottom: 35px;
+    padding-bottom: 10px;
+}
+
+.time-display {
+    font-size: 26px;
+    color: #ffcc00;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.no-record {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 15px;
+    margin: 10px 0;
+}
+
+.start-section {
+    margin-top: 25px;
+    margin-bottom: 20px;
+}
+
+.btn-start {
+    width: 100%;
+    background: linear-gradient(135deg, #ffa500, #ff7f50);
+    color: #1a1a1a;
+    border: none;
+    padding: 16px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    letter-spacing: 2px;
+}
+
+.btn-start:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+    background: linear-gradient(135deg, #ffb326, #ff9066);
+}
+
+.ranking-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: rgba(20, 26, 24, 0.6);
+    border-radius: 8px;
+    overflow: hidden;
+    border: none;
+}
+
+.ranking-table th, .ranking-table td {
+    padding: 12px 10px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 14px;
+}
+
+.ranking-table th {
+    background-color: rgba(0, 0, 0, 0.4);
+    color: #ffa500;
+    font-weight: bold;
+}
+
+.back-link {
+    margin-top: 15px;
+}
+
+.back-link a {
+    color: #ffa500;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.2s;
+    font-size: 15px;
+}
+
+.back-link a:hover {
+    text-decoration: underline;
+    color: #ffb326;
+}
+
+/* ==========================================
+   3. ゲームプレイ画面（solitaire.jsp）用スタイル
+   ========================================== */
+body:has(.game-container) {
+	padding-top: 15px !important; /* 110pxあった隙間を15pxまで極限カットして上詰めにします */
+}
+
+/* ギブアップボタンが画面右上に固定されてズレないように設定 */
+.back-link:has(.btn-giveup),
+div:has(> .btn-giveup) {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 999;
+    margin: 0 !important;
+}
+
+.game-container {
+    width: 950px;
+    background: rgba(0, 0, 0, 0.25);
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-sizing: border-box;
+    display: flex;         
+    flex-direction: column; /* 縦方向に綺麗に並べる */
+}
+
+/* 上段エリア（山札・捨て札・組札） */
+.top-area {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px; /* 30px から 15px に縮めて下段を上に引き上げる */
+    background: rgba(0,0,0,0.2);
+    padding: 15px;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.stock-waste-area, .foundations-area {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start; /* 縦方向の上揃えを保証 */
+}
+
+.foundations-area > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* カードの共通サイズ */
+.card-slot {
+    width: 70px;
+    height: 100px;
+    background-color: #fff;
+    color: #333;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+}
+
+/* 山札ボタンの見た目 */
+button.card-slot {
+    padding: 0;
+    background-color: #2e7d32;
+    color: #fff;
+    border: 2px dashed #fff;
+}
+
+/* 下段エリア（場札 7列） */
+.tableau-area {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 350px; /* 100px縮めることで場札が上に上がります */
+    background: rgba(0,0,0,0.2);
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    height: auto;
+}
+
+.tableau-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.column-header {
+    font-size: 12px;
+    margin-bottom: 10px;
+    color: #b2f2bb;
+    font-weight: bold;
+}
+
+/* 場札でカードが重なるコンテナ */
+.card-stack {
+    position: relative;
+    width: 70px;
+    height: auto; /* 子要素のカード枚数に応じてエリアを押し広げる */
+}
+
+/* 個別のカード（場札内） */
+.card {
+    width: 70px;
+    height: 100px;
+    background-color: #fff;
+    color: #333;
+    border: 1px solid #bbb;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.25);
+    position: absolute;
+    left: 0;
+}
+
+/* 階段状にずらす設定 */
+.card-stack .card:nth-child(1)  { position: relative; top: 0px; } 
+.card-stack .card:nth-child(2)  { position: absolute; top: 25px; }
+.card-stack .card:nth-child(3)  { position: absolute; top: 50px; }
+.card-stack .card:nth-child(4)  { position: absolute; top: 75px; }
+.card-stack .card:nth-child(5)  { position: absolute; top: 100px; }
+.card-stack .card:nth-child(6)  { position: absolute; top: 125px; }
+.card-stack .card:nth-child(7)  { position: absolute; top: 150px; }
+.card-stack .card:nth-child(8)  { position: absolute; top: 175px; }
+.card-stack .card:nth-child(9)  { position: absolute; top: 200px; }
+.card-stack .card:nth-child(10) { position: absolute; top: 225px; }
+.card-stack .card:nth-child(11) { position: absolute; top: 250px; }
+.card-stack .card:nth-child(12) { position: absolute; top: 275px; }
+.card-stack .card:nth-child(13) { position: absolute; top: 300px; }
+.card-stack .card:nth-child(14) { position: absolute; top: 325px; }
+.card-stack .card:nth-child(15) { position: absolute; top: 350px; }
+.card-stack .card:nth-child(16) { position: absolute; top: 375px; }
+.card-stack .card:nth-child(17) { position: absolute; top: 400px; }
+.card-stack .card:nth-child(18) { position: absolute; top: 425px; }
+.card-stack .card:nth-child(19) { position: absolute; top: 450px; }
+.card-stack .card:nth-child(20) { position: absolute; top: 475px; }
+
+/* スートごとの文字色 */
+.red-card {
+    color: #d32f2f; /* 赤 (ハート・ダイヤ) */
+}
+
+.black-card {
+    color: #1a1a1a; /* 黒 (スペード・クラブ) */
+}
+
+.empty-slot {
+    color: #888;
+    font-size: 12px;
+}
+
+.face-down {
+    background-color: #1565c0; /* 裏向きカードの背面の青色 */
+    color: #fff;
+}
+
+/* 中断（ギブアップ）ボタン */
+.control-area {
+    text-align: center;
+}
+
+.btn-giveup {
+    background-color: #c62828;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn-giveup:hover {
+    background-color: #b71c1c;
+    transform: translateY(-2px);
+}
+
+/* カード内の画像を枠ピッタリに収める設定 */
+.card img, .card-slot img {
+    width: 100%;
+    height: 100%;
+    border-radius: 7px;
+    object-fit: cover; /* 枠に合わせて綺麗にトリミング・収める */
+}
+/* ==========================================
+   4. ポップアップ（モーダル）用スタイル
+   ========================================== */
+/* 背景の薄暗いエリア（画面全体を覆って他を触らせない） */
+.modal-overlay {
+    display: none; /* 最初は非表示 */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75); /* 背景を暗くして他を隠す */
+    backdrop-filter: blur(5px); /* 背景をぼかす効果 */
+    z-index: 200; /* ヘッダーや他の要素より一番手前に持ってくる */
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+/* ポップアップが立ち上がった時にJSで付与されるクラス */
+.modal-overlay.show {
+    display: flex; /* 中央揃えで表示 */
+}
+
+/* ポップアップの中身（カジノ風の暗めのボックス） */
+.modal-content {
+    background-color: #141a18;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    padding: 35px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 650px;
+    max-height: 80vh;
+    overflow-y: auto; /* 文字が溢れたら箱の中でスクロール */
+    position: relative;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* ✕（閉じる）ボタンの見た目と位置調整 */
+.modal-close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: #eceff1;
+    font-size: 32px;
+    cursor: pointer;
+    line-height: 1;
+    z-index: 10;
+}
+.modal-close-btn:hover {
+    color: #ff6b6b; /* ホバーで赤色にする */
+}
+
+/* 既存の箇条書きスタイルと干渉しないための上書き設定 */
+.modal-content .rules-section ul {
+    list-style: none; /* ドット（黒丸）を消す */
+    padding: 0;
+    margin: 0;
+    text-align: left;
+}
+.modal-content .rules-section li {
+    margin-bottom: 10px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #eceff1;
+}

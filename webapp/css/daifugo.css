@@ -1,0 +1,650 @@
+body {
+  background-color: #1a3c1a !important;
+  background-image: none !important;
+  color: white;
+  font-family: sans-serif;
+  padding: 10px 20px;
+  margin: 0;
+  height: 100vh;
+  box-sizing: border-box;
+  overflow: hidden; 
+  display: flex;
+  flex-direction: column;
+}
+
+/* ヘッダーエリア */
+.header-container {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	padding: 24px;
+	box-sizing: border-box;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	z-index: 10;
+}
+
+.logo-casino {
+	font-family: 'Cinzel', serif;
+	font-size: 2.5rem;
+	font-weight: 700;
+	letter-spacing: 4px;
+	margin-top: -20px;  
+	margin-bottom: 20px; 
+		    
+	background: linear-gradient(45deg, #B38728 23%, #FBF5B7 38%, #DAA520 56%, #AA771C 86%);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;		    
+	filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.5));
+}
+
+/* 1画面に収めるためのメインコンテナ */
+.game-main-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  flex: 1;
+  justify-content: flex-start;
+  position: relative;
+}
+
+.area-title {
+  font-size: 25px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  background: linear-gradient(to bottom, #FBF5B7 0%, #B38728 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(2px 2px 3px rgba(0, 0, 0, 0.6));
+}
+
+/* 場札共通のコンテナベース */
+.hand-container {
+  display: flex;
+  justify-content: center;
+  padding: 8px 15px;
+  width: 100%;
+  max-width: 950px;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* 🃏 手札エリア：扇状に広げるための中央コンテナ */
+.my-hand-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end; 
+  padding: 10px 20px 0 20px; 
+  width: 100%;
+  max-width: 950px;
+  height: 130px; 
+  position: relative;
+  margin-bottom: 5px; 
+}
+
+/* 🃏 トランプカード（扇状の基本設定） */
+.card-label {
+  display: inline-block;
+  border: 2px solid #ffffff;
+  border-radius: 12px;
+  width: 75px;   
+  height: 110px; 
+  padding: 6px;
+  text-align: center;
+  cursor: pointer;
+  background-color: #ffffff;
+  color: #222222;
+  box-shadow: -2px 4px 8px rgba(0,0,0,0.4);
+  transition: all 0.2s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+  user-select: none;
+  position: relative;
+  flex-shrink: 0;
+  margin-left: -35px; 
+  transform-origin: bottom center; 
+}
+
+.my-hand-container .card-label:first-of-type {
+  margin-left: 0;
+}
+
+.card-label[data-suit="♥"], .card-label[data-suit="♦"] {
+  color: #e53935;
+}
+
+.card-corner {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.card-center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  margin-top: 4px;
+}
+
+.card-checkbox:checked + .card-label {
+  border-color: #ffeb3b; 
+  background-color: #fffde7;
+  transform: translateY(-30px) scale(1.1) rotate(0deg) !important; 
+  box-shadow: 0 14px 28px rgba(0,0,0,0.6);
+  z-index: 50 !important; 
+}
+
+.card-checkbox {
+  display: none; 
+}
+
+.action-area {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.btn {
+  padding: 10px 35px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+  transition: all 0.1s ease;
+}
+.btn:active {
+  transform: scale(0.95);
+}
+.btn-submit { background-color: #ff9800; color: white; }
+.btn-pass { background-color: #616161; color: white; }
+
+
+/* ==========================================================
+   ✨ ネオン発光枠線 ＆ 文字・大迫力ポップアップCSS（整理統合版）
+   ========================================================== */
+
+.epic-popup-overlay {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 999;
+  pointer-events: none;
+  animation: impactPopupAnim 2.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.epic-popup-box {
+  position: relative;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  white-space: nowrap;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px; 
+}
+
+/* 🔲 基本の黒背景＋ネオン1文字ボックス */
+.epic-popup-box span {
+  font-size: 50px;
+  font-family: 'Cinzel', 'Times New Roman', sans-serif;
+  font-weight: 700;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  line-height: 1;
+  border-radius: 10px;
+  background-color: #0b0f0c;
+  color: #ffffff;
+  box-sizing: border-box;
+}
+
+/* ==========================================================
+   🌟 イベント・階級別の「ネオン発光枠線」カラー設定
+   ========================================================== */
+
+/* 💥 革命発動（レッド） */
+.epic-revolution span {
+  border: 3px solid #ff3333 !important;
+  color: #ff9999 !important;
+  box-shadow: 0 0 15px rgba(255, 51, 51, 0.8), 0 0 35px rgba(255, 51, 51, 0.5), inset 0 0 12px rgba(255, 51, 51, 0.4) !important;
+}
+
+/* 🔄 革命返し（スカイブルー） */
+.epic-rev-back span {
+  border: 3px solid #00bfff !important;
+  color: #99d6ff !important;
+  box-shadow: 0 0 15px rgba(0, 191, 255, 0.8), 0 0 35px rgba(0, 191, 255, 0.5), inset 0 0 12px rgba(0, 191, 255, 0.4) !important;
+}
+
+/* 🔒 縛り発生（ブルー） */
+.epic-lock span {
+  border: 3px solid #2196f3 !important;
+  color: #90caf9 !important;
+  box-shadow: 0 0 15px rgba(33, 150, 243, 0.8), 0 0 35px rgba(33, 150, 243, 0.5), inset 0 0 12px rgba(33, 150, 243, 0.4) !important;
+}
+
+/* ⚠️ エラー（オレンジ） */
+.epic-error span {
+  border: 3px solid #ff8c00 !important;
+  color: #ffcc80 !important;
+  box-shadow: 0 0 15px rgba(255, 140, 0, 0.8), 0 0 35px rgba(255, 140, 0, 0.5), inset 0 0 12px rgba(255, 140, 0, 0.4) !important;
+  font-size: 38px !important;
+}
+
+/* ✂️ 8切り（エメラルドグリーン） */
+.epic-eight span {
+  border: 3px solid #00ffcc !important;
+  color: #99ffeb !important;
+  box-shadow: 0 0 15px rgba(0, 255, 204, 0.8), 0 0 35px rgba(0, 255, 204, 0.5), inset 0 0 12px rgba(0, 255, 204, 0.4) !important;
+}
+
+/* ♠ スペ3返し（プラチナシルバー） */
+.epic-spade3 span {
+  border: 3px solid #e0e0e0 !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 18px rgba(224, 224, 224, 0.9), 0 0 40px rgba(255, 255, 255, 0.6), inset 0 0 15px rgba(224, 224, 224, 0.5) !important;
+}
+
+/* ⚡ 8切り＆革命同時発動（ネオンパープル） */
+.epic-rev-eight {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 8px !important;
+  white-space: nowrap !important;
+}
+.epic-rev-eight span {
+  border: 3px solid #b700ff !important;
+  color: #e6b8ff !important;
+  box-shadow: 0 0 18px rgba(183, 0, 255, 0.9), 0 0 40px rgba(183, 0, 255, 0.6), inset 0 0 15px rgba(183, 0, 255, 0.5) !important;
+}
+
+/* 🏆 リザルト用の順位装飾（文字サイズを33pxに統一） */
+.epic-win-daifugo span {
+  border: 3px solid #ffd700 !important;
+  color: #ffea75 !important;
+  box-shadow: 0 0 18px rgba(255, 215, 0, 0.9), 0 0 40px rgba(255, 215, 0, 0.6), inset 0 0 15px rgba(255, 215, 0, 0.5) !important;
+  font-size: 33px !important;
+}
+
+.epic-win-fugou span {
+  border: 3px solid #e0e0e0 !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 18px rgba(224, 224, 224, 0.9), 0 0 40px rgba(224, 224, 224, 0.5), inset 0 0 15px rgba(224, 224, 224, 0.4) !important;
+  font-size: 33px !important;
+}
+
+.epic-win-hinmin span {
+  border: 3px solid #cd7f32 !important;
+  color: #f4a460 !important;
+  box-shadow: 0 0 18px rgba(205, 127, 50, 0.9), 0 0 40px rgba(205, 127, 50, 0.5), inset 0 0 15px rgba(205, 127, 50, 0.4) !important;
+  font-size: 33px !important;
+}
+
+.epic-win-daihinmin span {
+  border: 3px solid #708090 !important;
+  color: #b0c4de !important;
+  box-shadow: 0 0 18px rgba(112, 128, 144, 0.9), 0 0 40px rgba(112, 128, 144, 0.5), inset 0 0 15px rgba(112, 128, 144, 0.4) !important;
+  font-size: 33px !important;
+}
+
+/* 👤 平民（エメラルドグリーン） */
+.epic-win-heimin span {
+  border: 3px solid #00e676 !important;
+  color: #b9f6ca !important;
+  box-shadow: 0 0 18px rgba(0, 230, 118, 0.9), 0 0 40px rgba(0, 230, 118, 0.5), inset 0 0 15px rgba(0, 230, 118, 0.4) !important;
+  font-size: 33px !important;
+}
+
+/* 🎞️ 弾むような登場アニメーション */
+@keyframes impactPopupAnim {
+  0% { 
+    transform: translate(-50%, -50%) scale(0.6); 
+    opacity: 0; 
+  }
+  20% { 
+    transform: translate(-50%, -50%) scale(1.05); 
+    opacity: 1; 
+  }
+  30% { 
+    transform: translate(-50%, -50%) scale(1.0); 
+    opacity: 1; 
+  }
+  75% { 
+    transform: translate(-50%, -50%) scale(1.0); 
+    opacity: 1; 
+  }
+  100% { 
+    transform: translate(-50%, -50%) scale(1.05); 
+    opacity: 0; 
+  }
+}
+
+/* 🏆 リザルト画面オーバーレイ・その他UIパーツ */
+.gameover-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeInResult 0.5s ease-out forwards;
+}
+
+@keyframes fadeInResult {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.gameover-card {
+  background: linear-gradient(135deg, #1e2824, #121815);
+  border: 3px solid #ffeb3b;
+  border-radius: 20px;
+  padding: 30px 50px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.9);
+  max-width: 500px;
+  width: 100%;
+}
+
+@keyframes flash {
+  0%   { opacity: 1.0; transform: scale(1); }
+  50%  { opacity: 0.4; transform: scale(0.96); }
+  100% { opacity: 1.0; transform: scale(1); }
+}
+
+.status-badge-lock {
+  background-color: #e3f2fd; 
+  color: #0d47a1; 
+  border: 2px solid #2196f3; 
+  padding: 6px 14px; 
+  border-radius: 8px; 
+  font-size: 13px; 
+  font-weight: 900; 
+  animation: flash 1.5s infinite;
+  box-shadow: 0 0 10px rgba(33, 150, 243, 0.5);
+  text-align: center;
+}
+
+.status-badge-rev {
+  background-color: #fce4ec; 
+  color: #c2185b; 
+  border: 2px solid #e91e63; 
+  padding: 6px 14px; 
+  border-radius: 8px; 
+  font-size: 13px; 
+  font-weight: 900; 
+  animation: flash 1.5s infinite;
+  box-shadow: 0 0 10px rgba(233, 30, 99, 0.5);
+  text-align: center;
+}
+
+.status-badge-normal {
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.4);
+  border: 1px dashed rgba(255,255,255,0.2);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.header-right {
+  position: fixed;
+  top: 20px;
+  right: 25px;
+  display: flex;      
+  align-items: center;
+  justify-content: flex-end;
+  width: auto;
+  min-width: 320px;
+  height: 50px;
+  z-index: 10000;
+  margin: 0;
+  padding: 0;
+}
+
+.user-status {
+  position: absolute;
+  top: 50%;
+  right: 46px;
+  white-space: nowrap;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.user-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  object-fit: cover;
+}
+
+.user-name {
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.menu-trigger {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 26px;
+  height: 18px;
+  padding: 0;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+}
+.menu-trigger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: white;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.menu-trigger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.menu-trigger.active span:nth-child(2) { opacity: 0; }
+.menu-trigger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+.dropdown-menu {
+  position: absolute;
+  top: 60px;
+  right: 0;
+  width: 180px;
+  background-color: #141a18;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  list-style: none;
+  padding: 6px 0;
+  margin: 0;
+  z-index: 90;
+  display: none; 
+}
+.dropdown-menu.open {
+  display: block !important;
+}
+.dropdown-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.dropdown-item:last-child {
+  border-bottom: none;
+}
+.dropdown-link {
+  display: block;
+  padding: 10px 18px;
+  color: #eceff1;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  transition: background 0.2s;
+  box-sizing: border-box;
+  width: 100%;
+}
+.dropdown-link:hover {
+  background-color: #25332f;
+}
+.dropdown-logout-btn {
+  background: none;
+  border: none;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  color: #ff6b6b;
+}
+
+/* 📜 簡易ルールモーダル＆右下ボタン */
+.rule-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(5, 4, 2, 0.85);
+  z-index: 10000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.rule-modal-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.rule-modal-box {
+  background: linear-gradient(135deg, #241d0f 0%, #0d0a04 100%);
+  border: 2px solid #ffd700;
+  border-radius: 12px;
+  padding: 25px 35px;
+  max-width: 480px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 
+      0 0 0 4px rgba(184, 134, 11, 0.4),
+      0 20px 40px rgba(0,0,0,0.9),
+      inset 0 0 20px rgba(255, 215, 0, 0.15);
+  color: #fffde7;
+  text-align: left;
+  position: relative;
+  transform: scale(0.9);
+  transition: transform 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+
+.rule-modal-overlay.open .rule-modal-box {
+  transform: scale(1);
+}
+
+.rule-modal-title {
+  font-size: 20px;
+  font-weight: bold;
+  color: #ffd700;
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 15px;
+  border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+  padding-bottom: 8px;
+}
+
+.rule-modal-content p, .rule-modal-content li {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #fffde7;
+  margin-bottom: 8px;
+}
+
+.rule-modal-content ul {
+  padding-left: 18px;
+  margin-bottom: 12px;
+}
+
+.rule-fab-btn {
+  position: fixed;
+  bottom: 25px;
+  right: calc((100vw - 1050px) / 2 + 15px);
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #241d0f 0%, #0d0a04 100%);
+  color: #ffd700;
+  font-size: 20px;
+  font-weight: bold;
+  border: 2px solid #ffd700;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(255, 215, 0, 0.2);
+  cursor: pointer;
+  z-index: 9998;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.2s, background 0.2s;
+}
+
+@media (max-width: 1100px) {
+  .rule-fab-btn {
+    right: 20px; 
+  }
+}
+
+.rule-close-btn {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  padding: 10px;
+  background: linear-gradient(135deg, #382c16 0%, #1a1307 100%);
+  color: #ffd700;
+  font-weight: bold;
+  font-size: 15px;
+  border: 2px solid #ffd700;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+  transition: background 0.2s;
+}
+
+.rule-close-btn:hover {
+  background: linear-gradient(135deg, #4d3d1f, #241d0f);
+}

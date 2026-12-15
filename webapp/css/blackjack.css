@@ -1,0 +1,450 @@
+@charset "UTF-8";
+
+/* ==========================================
+   1. 画面全体のベース設定（カジノ風・完全上詰め）
+   ========================================== */
+body {
+    margin: 0;
+    padding: 8px 12px !important; 
+    background-color: #1b4d3e !important; 
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    color: white !important;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    box-sizing: border-box;
+}
+
+/* 金色グラデーションの共通ロゴ */
+.logo-casino {
+    font-family: 'Cinzel', serif;
+    font-size: 1.8rem !important; 
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-top: 5px !important;
+    margin-bottom: 2px !important;
+    text-align: center;
+    background: linear-gradient(45deg, #B38728 23%, #FBF5B7 38%, #DAA520 56%, #AA771C 86%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.5));
+}
+
+/* ゲーム画面用の文字影（メニュー画面のバグを防ぐため、ゲームコンテナ内のみに限定） */
+.game-container p, 
+.game-container div, 
+.game-container span, 
+.game-container h2, 
+.game-container h3, 
+.game-container h4 {
+    color: #ffffff !important;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8) !important; 
+}
+
+/* ==========================================
+   2. メニュー画面（設定画面）用スタイル ★完全復活
+   ========================================== */
+div.menu-container,
+.menu-container {
+    display: block !important;
+    background: rgba(0, 0, 0, 0.45) !important; /* 👈 半透明の黒い大きな枠を復活 */
+    padding: 30px 40px !important;
+    border-radius: 20px !important;
+    backdrop-filter: blur(8px) !important;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6) !important;
+    border: 2px solid rgba(255, 255, 255, 0.1) !important;
+    width: 90% !important;
+    max-width: 500px !important;                 /* メニューが間延びしないベストな横幅 */
+    box-sizing: border-box !important;
+    text-align: center !important;
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+}
+
+.menu-container h1, 
+.menu-container h2 {
+    margin-top: 0 !important;
+    letter-spacing: 1px !important;
+}
+.menu-container h2 {
+    font-size: 20px !important;
+    color: #b2f2bb !important;
+    margin-bottom: 20px !important;
+}
+
+/* 設定項目を囲む四角い枠を復活 */
+div.blackjack-setting-group,
+.blackjack-setting-group {
+    display: block !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 2px solid rgba(255, 255, 255, 0.25) !important;
+    border-radius: 14px !important;
+    padding: 24px 30px !important;
+    margin-bottom: 22px !important;
+    text-align: left !important;
+    box-sizing: border-box !important;
+}
+
+div.blackjack-setting-group h3,
+.blackjack-setting-group h3 {
+    font-size: 22px !important;
+    color: #ffd700 !important; /* 綺麗なゴールド */
+    margin-top: 0 !important;
+    margin-bottom: 15px !important;
+    font-weight: bold !important;
+}
+
+.blackjack-form-content {
+    margin-bottom: 20px !important;
+    width: 100% !important;
+}
+
+/* 「1人プレイ」などの選択肢が入る黒い四角形を復活 */
+select.blackjack-select,
+.blackjack-select {
+    display: inline-block !important;
+    width: fit-content !important;
+    min-width: 160px !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 auto !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    padding: 10px 35px 10px 18px !important;
+    height: auto !important;
+    font-size: 18px !important;
+    font-weight: bold !important;
+    color: #ffffff !important;
+    background-color: #252525 !important; /* 👈 カジノ風ダークグレー */
+    border: 2px solid rgba(255, 255, 255, 0.3) !important;
+    border-radius: 8px !important;
+    cursor: pointer !important;
+    outline: none !important;
+    transition: all 0.3s ease !important;
+    /* 右側のゴールドの下矢印アイコン */
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://w3.org' viewBox='0 0 24 24' fill='none' stroke='%23DAA520' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 14px center !important;
+    background-size: 20px !important;
+}
+
+select.blackjack-select:focus,
+.blackjack-select:focus {
+    border-color: #DAA520 !important;
+    box-shadow: 0 0 8px rgba(218, 165, 32, 0.4) !important;
+    background-color: #333333 !important;
+}
+
+/* 高級感のあるゲーム開始ボタン */
+.btn-start {
+    width: 100% !important;
+    background: linear-gradient(135deg, #ffa500, #ff7f50) !important;
+    color: #1a1a1a !important;
+    border: none !important;
+    padding: 16px !important;
+    font-size: 18px !important;
+    font-weight: bold !important;
+    border-radius: 12px !important;
+    cursor: pointer !important;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25) !important;
+    letter-spacing: 2px !important;
+    margin-top: 10px !important;
+}
+
+.back-link a {
+    color: #ffa500 !important;
+    text-decoration: none !important;
+    font-weight: bold !important;
+}
+.back-link a:hover { text-decoration: underline !important; color: #ffb326 !important; }
+
+/* ==========================================
+   3. ゲームプレイ画面用：限界ワイド＆カード最大化
+   ========================================= */
+.game-container {
+    width: 99.5% !important;         
+    min-width: 99.5% !important;       
+    max-width: 100% !important;    
+    background: rgba(0, 0, 0, 0.35) !important; 
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding: 8px 6px !important;    
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.game-container table tr:has(td) {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    justify-content: space-between !important; 
+    box-sizing: border-box !important;
+}
+
+.game-container table tr:has(td) td {
+    display: block !important;       
+    flex: 1 !important;
+    width: 24.5% !important;         
+    max-width: 25% !important;
+    min-width: 0 !important;
+    padding: 10px 4px !important;    
+    box-sizing: border-box !important;
+    background: rgba(0, 0, 0, 0.2) !important;  
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 12px;
+    text-align: center !important;
+}
+
+.bj-hand-flex {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;    
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 115px !important; /* カード拡大に合わせて高さを確保 */
+}
+
+.bj-hand-flex .card {
+    width: auto !important;          
+    height: auto !important;         
+    background: none !important;     
+    border: none !important;         
+    box-shadow: none !important;     
+    margin-left: -46px !important;   /* 👈 ビッグカード用の深い重ね合わせ幅 */
+    flex-shrink: 0 !important;       
+}
+.bj-hand-flex .card:first-child,
+.bj-hand-flex .card:first-of-type {
+    margin-left: 0 !important;
+}
+
+/* トランプ画像そのもののサイズ（★大迫力のビッグサイズを固定） */
+.bj-hand-flex .card img {
+    display: block !important;
+    width: 78px !important;          
+    height: 110px !important;        
+    border-radius: 8px !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5) !important; 
+}
+
+/* ディーラーエリアのトランプ画像サイズ調整 */
+.top-area .bj-hand-flex .card img {
+    width: 82px !important;         
+    height: 116px !important;        
+}
+
+/* 余白、進行ボタン周りの隙間の調整 */
+.round-display {
+    margin-top: 0px !important;
+    margin-bottom: 4px !important;
+}
+.game-container p, .game-container td p, .player-name {
+    margin-top: 0px !important;
+    margin-bottom: 2px !important;
+    font-size: 13px !important;
+    line-height: 1.2 !important;
+}
+.game-container h2, .game-container h3, .game-container h1 {
+    margin-top: 0 !important;
+    margin-bottom: 4px !important;
+}
+.player-status-vertical {
+    margin-top: 4px !important;
+    padding-top: 6px !important;
+    gap: 2px !important;            
+}
+.control-area {
+    margin-top: 4px !important;    
+}
+
+/* ベット画面用のボックス幅を保護 */
+.start-section form,
+form:has(input[name="betAmount"]) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+}
+form div:has(input[name="betAmount"]),
+.start-section div[style*="border"] {
+    width: 100% !important;
+    max-width: 450px !important;   
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 12px 20px !important;
+    margin-bottom: 10px !important;
+    box-sizing: border-box !important;
+    background: rgba(0, 0, 0, 0.2) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 12px !important;
+}
+/* 「プレイヤーたちの手札」という見出し文字周辺の不要な大余白を限界までカット */
+.column-header,
+div:has(> .players-container) > div,
+.game-container > div[style*="margin"] {
+    margin-top: 5px !important;    /* 👈 20pxあった上の隙間を5pxに */
+    margin-bottom: 5px !important; /* 👈 100pxあった下の隙間を5pxに */
+}
+
+/* プレイヤーボックスが並ぶエリア（.players-container）の上下の隙間を完全にリセット */
+.players-container,
+.game-container table,
+.game-container tbody,
+.game-container tr {
+    margin-top: 0px !important;
+    margin-bottom: 2px !important; /* 👈 すぐ下に操作ボタンが来るように密着させる */
+    padding-top: 0px !important;
+    padding-bottom: 0px !important;
+}
+
+/* 「ラウンド終了！結果が精算されました。」という文字とボタンのエリア（.control-area）を限界まで上に引き上げる */
+.control-area,
+.control-area div,
+.bj-controls,
+div:has(> button:contains("ヒット")),
+div:has(> button:contains("次のラウンドへ")) {
+    margin-top: 2px !important;    /* 👈 上の隙間をわずか2pxにしてピタッと密着 */
+    padding-top: 0px !important;
+    padding-bottom: 0px !important;
+}
+
+/* 「ラウンド終了！〜」のメッセージ自体の文字サイズと下マージンを小さくして、ボタンを上に引っ張り上げる */
+.control-area div[style*="color: #ffcc00"],
+.control-area div[style*="font-size: 18px"] {
+    font-size: 15px !important;       /* 👈 文字サイズを18pxから15pxにスマート化 */
+    margin-bottom: 4px !important;    /* 👈 ボタンとの隙間を10pxから4pxに激減 */
+    margin-top: 0px !important;
+}
+
+/* 「次のラウンドへ」ボタン自体の縦幅を少しスマートにして画面内に確実に収める */
+.control-area .btn-start,
+.control-area button[type="submit"] {
+    padding: 10px 20px !important;    /* 👈 ボタンの上下の厚みを少し薄くして縦幅を節約 */
+    font-size: 16px !important;
+    margin-top: 0px !important;
+    margin-bottom: 0px !important;
+}
+
+/* ==========================================
+   ポップアップ（モーダル）用スタイル共通
+   ========================================== */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(5px);
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal-content {
+    background-color: #141a18;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    padding: 35px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 650px;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: #eceff1;
+    font-size: 32px;
+    cursor: pointer;
+    line-height: 1;
+    z-index: 10;
+}
+
+.modal-close-btn:hover {
+    color: #ff6b6b;
+}
+
+.modal-content .rules-section h3 {
+    font-size: 22px;
+    color: #b2f2bb;
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.modal-content .rules-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+}
+
+.modal-content .rules-section li {
+    margin-bottom: 10px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #eceff1;
+}
+
+/* ========================================
+   右上配置：ゲームを途中でやめるボタン
+   ======================================== */
+/* ボタンを右上に絶対配置するための引っ掛け（親要素がrelativeである前提） */
+.bj-giveup-wrap {
+    position: fixed;     /*右上に配置 */
+    top: 24px;           /* 画面上部からの距離 */
+    right: 24px;          /* 画面右端からの距離 */
+    z-index: 999;        /* 盤面や他の要素より確実に一番手前に出す */
+}
+
+.btn-giveup-top {
+    background: linear-gradient(135deg, #e0115f, #b0003a);
+    color: white;
+    border: none;
+    
+    /* 💡ボタンを大きくするために余白と文字サイズを広げました */
+    padding: 12px 28px;   /* 縦と横の厚みを増やして大きく見せる */
+    font-size: 15px;      /* 文字の大きさをアップ */
+    
+    font-weight: bold;
+    border-radius: 20px;  /* 大きさに合わせて角丸の滑らかさを調整 */
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.5px;
+}
+
+/* ホバー効果 */
+.btn-giveup-top:hover {
+    background: linear-gradient(135deg, #f02471, #c40043);
+    transform: translateY(-2px); /* 浮き上がる量を少しアップ */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.45);
+}
+
+.btn-giveup-top:active {
+    transform: translateY(0px);
+}
