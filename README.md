@@ -25,10 +25,10 @@
   - 自作ゲームのテスト・バグ発見およびデバッグ対応
 
 ## 使用技術
-- バックエンド：Java（Servlet / JSP/ model / DAO）
-- データベース：MySQL
-- フロントエンド：HTML / CSS / JavaScript
-- 開発環境：Eclipse / Tomcat
+- **バックエンド**：Java 21（Servlet / JSP / MVCモデル / DAOパターン）
+- **データベース**：MySQL 8.4（JDBC）
+- **フロントエンド**：HTML5 / CSS3 / JavaScript
+- **開発環境・ツール**：Eclipse / Apache Tomcat
 
 ## データベース構成（テーブル設計）
 - `users` テーブル（ユーザー管理）
